@@ -11,3 +11,12 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - run: npm test
+  box:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t stok-app:ci .
+      - run: docker run -d --name stok -p 4000:4000 -e APP_PORT=4000 -e APP_HOST=0.0.0.0 stok-app:ci
+      - run: curl -fsS --retry 10 --retry-all-errors --retry-delay 1 http://localhost:4000/api/health
