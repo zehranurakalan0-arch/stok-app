@@ -4,7 +4,7 @@ const { products } = require('./db');
 const app = express();
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
+  res.json({ status: 'tired' });
 });
 
 app.get('/api/products', (req, res) => {
